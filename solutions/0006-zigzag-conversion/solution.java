@@ -3,27 +3,23 @@ class Solution {
         if (numRows == 1 || s.length() <= numRows) return s;
 
         StringBuilder[] rows = new StringBuilder[numRows];
-        for (int i = 0; i < numRows; i++) {
-            rows[i] = new StringBuilder();
-        }
+        for (int i = 0; i < numRows; i++) rows[i] = new StringBuilder();
 
-        int idx = 0;
-        int dir = 1;
+        int row = 0;
+        boolean down = true;
 
         for (char c : s.toCharArray()) {
-            rows[idx].append(c);
+            rows[row].append(c);
 
-            if (idx == 0) dir = 1;
-            else if (idx == numRows - 1) dir = -1;
+            if (row == 0) down = true;
+            else if (row == numRows - 1) down = false;
 
-            idx += dir;
+            row += down ? 1 : -1;
         }
 
-        StringBuilder res = new StringBuilder();
-        for (StringBuilder row : rows) {
-            res.append(row);
-        }
+        StringBuilder ans = new StringBuilder();
+        for (StringBuilder r : rows) ans.append(r);
 
-        return res.toString();
+        return ans.toString();
     }
 }
