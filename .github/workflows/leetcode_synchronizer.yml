@@ -1,8 +1,6 @@
 name: LeetCode Synchronizer
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * 6"   # optional: runs every Saturday
 
 jobs:
   build:
@@ -10,9 +8,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Run LeetCode Synchronizer
-        uses: dos-m0nk3y/LeetCode-Synchronizer@v1.1.0
+      - name: Sync
+        uses: lootek/leetcode-sync@v2.0.0
         with:
-          GITHUB_TOKEN: ${{ github.token }}
-          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
-          LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          github-token: ${{ github.token }}
+          leetcode-csrf-token: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          leetcode-session: ${{ secrets.LEETCODE_SESSION }}
